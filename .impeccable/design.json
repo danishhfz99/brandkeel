@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:40:00Z",
+  "title": "Design System: Brandkeel",
+  "extensions": {
+    "colorMeta": {
+      "chart-navy": { "role": "primary", "displayName": "Chart Navy", "canonical": "oklch(26.4% 0.068 255)", "fixed": true, "tonalRamp": ["#040B17", "#172537", "#2E415A", "#465F80", "#647FA3", "#89A0C0", "#B3C6DF", "#E2F0FF"] },
+      "signal-teal": { "role": "secondary", "displayName": "Signal Teal", "canonical": "oklch(66.0% 0.112 187)", "fixed": true, "tonalRamp": ["#00110F", "#002D29", "#004D47", "#006F67", "#009188", "#56B0A8", "#90D3CC", "#CCF9F4"] },
+      "deep-water-teal": { "role": "secondary", "displayName": "Deep-Water Teal", "canonical": "oklch(52.9% 0.090 187)", "tonalRamp": ["#00100E", "#002C28", "#004B45", "#0E6C65", "#358D85", "#69ADA5", "#9CD0CA", "#D3F7F2"] },
+      "beacon-sand": { "role": "tertiary", "displayName": "Beacon Sand", "canonical": "oklch(80.0% 0.134 81)", "fixed": true, "tonalRamp": ["#170700", "#361E00", "#5A3800", "#7F5400", "#A37400", "#BF984D", "#DFBF87", "#FFECC5"] },
+      "aground-amber": { "role": "tertiary", "displayName": "Aground Amber", "canonical": "oklch(53.1% 0.119 65)", "tonalRamp": ["#190600", "#3A1B00", "#5E3400", "#864F02", "#AA6E2A", "#C7925E", "#E5BB93", "#FFE8CC"] },
+      "chart-paper": { "role": "neutral", "displayName": "Chart Paper", "canonical": "oklch(98.0% 0.003 220)", "tonalRamp": ["#0A0B0C", "#232425", "#3E4041", "#5C5E5F", "#7B7E7E", "#9D9F9F", "#C3C4C5", "#EDEFEF"] },
+      "plate-white": { "role": "neutral", "displayName": "Plate White", "canonical": "oklch(99.6% 0.002 197)", "tonalRamp": ["#0B0B0B", "#232424", "#3F4040", "#5C5E5E", "#7C7E7E", "#9D9F9F", "#C3C4C4", "#EEEFEF"] },
+      "survey-slate": { "role": "neutral", "displayName": "Survey Slate", "canonical": "oklch(40.6% 0.031 258)", "tonalRamp": ["#080B11", "#1F242D", "#38404C", "#545E6D", "#737E8F", "#959FAE", "#BDC5D0", "#E9EFF7"] },
+      "sounding-rule": { "role": "neutral", "displayName": "Sounding Rule", "canonical": "oklch(86.0% 0.018 240)", "tonalRamp": ["#080C0E", "#202529", "#3A4146", "#565F66", "#757F87", "#97A0A6", "#BEC5CB", "#EAEFF3"] },
+      "depth-rule": { "role": "neutral", "displayName": "Depth Rule", "canonical": "oklch(74.9% 0.029 245)", "tonalRamp": ["#070C10", "#1D252C", "#37414A", "#525F6C", "#707F8D", "#93A0AC", "#BBC6CF", "#E8F0F6"] },
+      "deep-tint": { "role": "neutral", "displayName": "Deep Tint (5-10 m)", "canonical": "oklch(94.4% 0.014 220)", "tonalRamp": ["#090C0D", "#202527", "#3A4143", "#565F62", "#757F83", "#97A0A3", "#BEC5C8", "#EAEFF1"] },
+      "mid-tint": { "role": "neutral", "displayName": "Mid Tint (2-5 m)", "canonical": "oklch(90.3% 0.028 216)", "tonalRamp": ["#060C0E", "#1B2629", "#334347", "#4E6167", "#6C8287", "#90A2A7", "#B8C7CB", "#E6F1F4"] },
+      "shoal-tint": { "role": "neutral", "displayName": "Shoal Tint (0-2 m)", "canonical": "oklch(84.8% 0.054 186)", "tonalRamp": ["#020E0C", "#112926", "#264743", "#3C6761", "#5A8782", "#81A7A2", "#AECBC7", "#DFF4F1"] },
+      "drying-sand": { "role": "neutral", "displayName": "Drying Sand", "canonical": "oklch(89.6% 0.072 89)", "tonalRamp": ["#100A00", "#2C2309", "#4B3E1C", "#6C5C30", "#8E7B4D", "#AD9D76", "#D0C3A4", "#F7EED8"] },
+      "coastline-ochre": { "role": "neutral", "displayName": "Coastline Ochre", "canonical": "oklch(66.2% 0.119 81)", "tonalRamp": ["#150800", "#351F00", "#573900", "#7C5600", "#9F751C", "#BC9858", "#DDC08F", "#FFECC9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The one hero headline inside the title cartouche; 44px on phones." },
+      "headline": { "displayName": "Headline", "purpose": "One per band, balanced wrap. Closing band runs clamp(42px, 5.6vw, 80px)." },
+      "title": { "displayName": "Title", "purpose": "Row names in ruled tables, route legs, audience names." },
+      "figure": { "displayName": "Figure", "purpose": "Prices, the 64px keel-test score, sourced statistics at 30-44px. Numbers are always Space Grotesk." },
+      "body": { "displayName": "Body", "purpose": "Inter with tabular numerals site-wide; descriptions cap near 40em." },
+      "lead": { "displayName": "Lead", "purpose": "Survey Slate intro under headlines, max 36em." },
+      "label": { "displayName": "Label", "purpose": "Buttons, live status line, verdicts, FAQ questions, price names." },
+      "sounding": { "displayName": "Sounding (Source Serif 4 italic)", "purpose": "Values, captions, outcomes, sources, scale legend, and every label drawn on the chart canvas. 400 or 600, 14-17px." }
+    },
+    "fixedBrand": {
+      "wordmark": {
+        "text": "brandkeel",
+        "type": "Space Grotesk 700, 22px, letter-spacing -0.03em, lowercase",
+        "underline": "<svg width=\"96\" height=\"11\" viewBox=\"0 0 96 11\" aria-hidden=\"true\"><path d=\"M1 2.5 H59 L67 9 L75 2.5 H95\" fill=\"none\" stroke=\"#13A89E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+        "rule": "Teal underline dipping into a V under 'keel'. Never retype in another face, recolour, or drop the V."
+      },
+      "palette": ["#0B2545", "#13A89E", "#E9B44C"],
+      "typePair": ["Space Grotesk", "Inter"]
+    },
+    "shadows": [
+      { "name": "cartouche-double-rule", "value": "0 0 0 6px #FCFEFE, 0 0 0 7.5px #0B2545", "purpose": "Zero-offset second frame line around the title cartouche. A border, not a lift; the system has no drop shadows." }
+    ],
+    "borders": [
+      { "name": "frame", "value": "2px solid #0B2545", "purpose": "Buttons, cartouche, soundings panel, pricing frame, top rule of every ruled table." },
+      { "name": "furniture", "value": "1.5px solid #0B2545", "purpose": "Nav base, hero base, profile inset, video frames, neatline frames." },
+      { "name": "row", "value": "1px solid #C7D3DC", "purpose": "Row and column dividers inside tables, grids and lists." }
+    ],
+    "patterns": [
+      { "name": "neatline", "value": "repeating-linear-gradient(90deg, #0B2545 0 48px, #FCFEFE 48px 96px)", "purpose": "Graduated section divider, 12px tall in a 1.5px navy frame. Thin: 24px blocks, 8px tall. Hero frame: 36px blocks, 9px wide, inset 10px (6px and 5px under 760px)." },
+      { "name": "scale-bar", "value": "repeating-linear-gradient(90deg, #0B2545 0 20px, #FCFEFE 20px 40px)", "purpose": "160px footer scale bar, 8px tall." }
+    ],
+    "motion": [
+      { "name": "color-shift", "value": "0.2s", "purpose": "Button background, colour and border changes." },
+      { "name": "nudge", "value": "0.25s", "purpose": "Button arrow slides 4px right; FAQ chevron rotates 45deg to 225deg; ruled row tint." },
+      { "name": "survey-fade", "value": "1400ms linear", "purpose": "The previous survey's dashed 3 m contour fades after each slider change." },
+      { "name": "sea-parallax", "value": "translateY(scrollY * 0.18)", "purpose": "Hero canvas drifts slower than the plates above it." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Removes all transitions, parallax, survey fade and smooth scroll." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1080px" },
+      { "name": "phone", "value": "760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Navy cartouche plate for the one booking action per view.",
+      "html": "<a class=\"ds-btn ds-btn-solid\" href=\"#\">Book a free consultation <svg width=\"18\" height=\"12\" viewBox=\"0 0 18 12\" aria-hidden=\"true\"><path d=\"M0 6h16M11 1l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font:500 16px/1 'Space Grotesk',system-ui,sans-serif;text-decoration:none;border:2px solid #0B2545;color:#0B2545;background:#FCFEFE;border-radius:0;transition:background .2s,color .2s,border-color .2s;white-space:nowrap;cursor:pointer}.ds-btn svg{transition:transform .25s}.ds-btn:hover svg{transform:translateX(4px)}.ds-btn-solid{background:#0B2545;color:#FCFEFE}.ds-btn-solid:hover{background:#0E7C74;border-color:#0E7C74}.ds-btn:focus-visible{outline:2px solid #0E7C74;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White plate with navy frame; fills Mid Tint on hover.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">See the sample</a>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;font:500 16px/1 'Space Grotesk',system-ui,sans-serif;text-decoration:none;border:2px solid #0B2545;color:#0B2545;background:#FCFEFE;border-radius:0;transition:background .2s}.ds-btn2:hover{background:#CBE4EB}.ds-btn2:focus-visible{outline:2px solid #0E7C74;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Grey-blue framed alternative action, e.g. message on LinkedIn.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Or message us on LinkedIn</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:500 16px/1 'Space Grotesk',system-ui,sans-serif;text-decoration:none;border:2px solid #9FB0BF;color:#0B2545;background:transparent;border-radius:0;transition:background .2s,border-color .2s}.ds-btn-ghost:hover{border-color:#0B2545;background:#FCFEFE}.ds-btn-ghost:focus-visible{outline:2px solid #0E7C74;outline-offset:3px}"
+    },
+    {
+      "name": "Sounding Slider",
+      "kind": "input",
+      "refersTo": "soundings-panel",
+      "description": "Range input with ticked framed track, shoal-tint fill and a navy diamond thumb; italic serif live readout.",
+      "html": "<div class=\"ds-ctrl\"><label for=\"ds-s\">Weeks of stock on your best seller <output>5 weeks</output></label><input id=\"ds-s\" class=\"ds-range\" type=\"range\" min=\"0\" max=\"12\" value=\"5\" style=\"--p:41.6%\"></div>",
+      "css": ".ds-ctrl{display:grid;gap:2px;font:500 15px Inter,system-ui,sans-serif;color:#0B2545;max-width:340px}.ds-ctrl label{display:flex;justify-content:space-between;gap:12px}.ds-ctrl output{font:italic 600 17px 'Source Serif 4',Georgia,serif;color:#0E7C74}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;cursor:pointer}.ds-range::-webkit-slider-runnable-track{height:8px;background:repeating-linear-gradient(90deg,#0B2545 0 1.5px,transparent 1.5px 10%),linear-gradient(90deg,#A6D9D2 var(--p,50%),#E3EFF3 var(--p,50%));border:1.5px solid #0B2545}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;background:#0B2545;border:3px solid #FCFEFE;outline:1.5px solid #0B2545;margin-top:-9px;transform:rotate(45deg)}.ds-range::-moz-range-track{height:6px;background:#E3EFF3;border:1.5px solid #0B2545}.ds-range::-moz-range-progress{height:6px;background:#A6D9D2}.ds-range::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:#0B2545;border:3px solid #FCFEFE;transform:rotate(45deg)}.ds-range:focus-visible{outline:none}.ds-range:focus-visible::-webkit-slider-thumb{background:#13A89E}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky paper bar with navy base rule, wordmark, slate links and a compact booking plate.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\"><span>brandkeel</span><svg width=\"96\" height=\"11\" viewBox=\"0 0 96 11\" aria-hidden=\"true\"><path d=\"M1 2.5 H59 L67 9 L75 2.5 H95\" fill=\"none\" stroke=\"#13A89E\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a><div class=\"ds-links\"><a href=\"#\">What we do</a><a href=\"#\">How it works</a><a href=\"#\">Pricing</a><a class=\"ds-navbtn\" href=\"#\">Book a free call</a></div></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 24px;background:#F6F9FA;border-bottom:1.5px solid #0B2545;font-family:Inter,system-ui,sans-serif}.ds-mark{display:inline-flex;flex-direction:column;text-decoration:none;color:#0B2545}.ds-mark span{font:700 22px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em}.ds-mark svg{margin-top:3px}.ds-links{display:flex;gap:28px;align-items:center;font-size:15px}.ds-links a{text-decoration:none;color:#3F4A5A;text-underline-offset:.2em;text-decoration-thickness:1px}.ds-links a:hover{color:#0B2545;text-decoration:underline}.ds-links a:focus-visible{outline:2px solid #0E7C74;outline-offset:3px}.ds-links .ds-navbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font:500 15px/1 'Space Grotesk',system-ui,sans-serif;background:#0B2545;color:#FCFEFE;border:2px solid #0B2545;transition:background .2s}.ds-links .ds-navbtn:hover{background:#0E7C74;border-color:#0E7C74;color:#FCFEFE;text-decoration:none}"
+    },
+    {
+      "name": "Open Flag",
+      "kind": "chip",
+      "refersTo": "chip-flag",
+      "description": "The single Beacon Sand status flag on the open offer.",
+      "html": "<span class=\"ds-flag\">Places open now</span>",
+      "css": ".ds-flag{display:inline-block;font:500 14px/1.4 'Space Grotesk',system-ui,sans-serif;background:#E9B44C;color:#0B2545;padding:4px 10px;border-radius:0}"
+    },
+    {
+      "name": "Title Cartouche",
+      "kind": "card",
+      "refersTo": "cartouche",
+      "description": "Plate-white title block with a 2px navy frame and zero-offset double rule, as on a printed chart.",
+      "html": "<div class=\"ds-cart\"><h1>Grow steady.<br>Get valued.</h1><p>We work on the part nobody sees: the stock, margin, cash and channels.</p><span class=\"ds-sub\">30 minutes, on Google Meet, no cost.</span></div>",
+      "css": ".ds-cart{max-width:520px;margin:10px;background:#FCFEFE;border:2px solid #0B2545;box-shadow:0 0 0 6px #FCFEFE,0 0 0 7.5px #0B2545;padding:32px;display:grid;gap:18px;color:#0B2545}.ds-cart h1{margin:0;font:700 56px/1.02 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.03em}.ds-cart p{margin:0;font:400 17px/1.6 Inter,system-ui,sans-serif;color:#3F4A5A}.ds-sub{font:italic 400 16px 'Source Serif 4',Georgia,serif;color:#3F4A5A}"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "custom",
+      "refersTo": "ruled-row",
+      "description": "2px navy top rule, 1px row rules, title / description / italic outcome; Deep Tint row hover; inverted navy row for the project offer.",
+      "html": "<div class=\"ds-ruled\"><div class=\"ds-r\"><h3>Costing</h3><p>What every order really earns after product, fees, shipping and ads.</p><p class=\"ds-get\">Profit per order, per channel.</p></div><div class=\"ds-r ds-built\"><h3>Built for you</h3><p>Dashboards, videos, creatives and pitch decks.</p><p class=\"ds-get\">Quoted one project at a time.</p></div></div>",
+      "css": ".ds-ruled{border-top:2px solid #0B2545;font:400 17px/1.6 Inter,system-ui,sans-serif;color:#0B2545}.ds-r{display:grid;grid-template-columns:3fr 5fr 4fr;gap:24px;padding:24px 12px;border-bottom:1px solid #C7D3DC;transition:background .25s}.ds-r:hover{background:#E3EFF3}.ds-r h3{margin:0;font:700 22px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.015em}.ds-r p{margin:0;color:#3F4A5A}.ds-r .ds-get{font:italic 400 17px 'Source Serif 4',Georgia,serif;color:#0B2545}.ds-built{background:#0B2545;color:#FCFEFE;border-bottom:0}.ds-built p,.ds-built .ds-get{color:#D2DEE8}.ds-built:hover{background:#12325A}"
+    },
+    {
+      "name": "Neatline",
+      "kind": "custom",
+      "refersTo": "neatline",
+      "description": "Graduated navy-and-white border used to frame the hero and divide sections.",
+      "html": "<div class=\"ds-neat\" aria-hidden=\"true\"></div>",
+      "css": ".ds-neat{height:12px;border:1.5px solid #0B2545;background:repeating-linear-gradient(90deg,#0B2545 0 48px,#FCFEFE 48px 96px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sounding Chart",
+    "overview": "Brandkeel is drawn as an Admiralty sea chart. What decides whether a brand runs aground lies under the waterline, so every surface shows depths, not slogans: a pale chart paper ground, fine navy linework, tinted shallows, italic serif soundings, and square cartouche plates that hold the words. The page reads like a survey sheet you can work on, not a brochure you scroll past.\n\nDensity is calm and measured. Large Space Grotesk headlines carry one promise per band; Inter carries the explanation; Source Serif 4 italic is the hydrographer's hand, reserved for values, captions, sources and the \"what you get\" voice. Structure comes from ruled lines of three weights and from the graduated black-and-white neatline that frames the hero and splits sections. Nothing floats, nothing is rounded, nothing casts a shadow.\n\nColour is chart colour. Deep water is left near-white, shallows step through pale blue and teal tints, drying land is sand buff with an ochre coastline. Navy is the ink. Teal is the brand's signal and the safe-water reading; sand marks shoals and the one thing to notice; amber is the aground warning. The system rejects the consultancy template of a split hero over three icon cards.",
+    "keyCharacteristics": [
+      "Chart paper ground (#F6F9FA) with navy ink; deep water stays white, shallows are tinted.",
+      "Square corners everywhere (0px); frames are drawn with 1px, 1.5px and 2px navy or grey-blue rules.",
+      "Ruled tables and a single framed grid instead of separate cards.",
+      "Graduated neatline borders as section dividers and the hero frame.",
+      "Italic serif \"soundings\" for every value, caption and source.",
+      "Inline SVG chart marks (diamond bullets, buoys, compass rose, scale bar) instead of icon glyphs.",
+      "A live canvas chart that re-contours when the visitor's numbers change."
+    ],
+    "rules": [
+      { "name": "The Chart Colour Rule", "body": "Water tints mean depth. Deep Tint, Mid Tint and Shoal Tint step in that order from deep to shallow; never use a lighter tint to mean \"more\" of something that is not depth or calm.", "section": "colors" },
+      { "name": "The Signal Is Not Text Rule", "body": "Signal Teal is a mark colour (about 2.8:1 on paper). Any teal word or number uses Deep-Water Teal.", "section": "colors" },
+      { "name": "The Shoal Rule", "body": "Beacon Sand and Aground Amber appear only where something is shallow, at risk or needs attention now. One flag per screen, not a decoration.", "section": "colors" },
+      { "name": "The Soundings Rule", "body": "Italic serif is for readings and notes, never for headlines or buttons. If it is a value, a caption or a source, it is a sounding.", "section": "typography" },
+      { "name": "The Sentence-Case Rule", "body": "No uppercase tracked labels. Every heading, label and control is sentence case.", "section": "typography" },
+      { "name": "The Flat Sea Rule", "body": "No blurred or offset shadows. A surface is raised only by being plate white on paper and by a heavier rule.", "section": "elevation" },
+      { "name": "The Three-Weight Line Rule", "body": "2px navy frames interactive or primary containers (buttons, cartouche, panel, pricing grid, table tops); 1.5px navy draws chart furniture (nav base, hero base, profile inset, video frames, neatlines); 1px Sounding Rule divides rows.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep every corner square (0px) and draw structure with the three rule weights (2px, 1.5px, 1px).",
+      "**Do** put values, captions, sources and \"what you get\" lines in Source Serif 4 italic.",
+      "**Do** use Deep-Water Teal (#0E7C74) for any teal text and for focus rings on new surfaces; keep Signal Teal for marks.",
+      "**Do** separate major sections with a neatline, and open every list with a 2px navy top rule.",
+      "**Do** draw icons and markers as inline SVG chart marks: diamonds, buoys, the compass rose, the scale bar.",
+      "**Do** keep the wordmark, the navy/teal/sand palette and the Space Grotesk + Inter pair exactly as recorded.",
+      "**Do** honour reduced motion: no parallax, no fades, no transitions."
+    ],
+    "donts": [
+      "**Don't** round corners or add blurred or offset drop shadows.",
+      "**Don't** build rows of separate floating cards or icon cards; use a ruled table or one framed grid.",
+      "**Don't** set teal words in Signal Teal (#13A89E); it fails text contrast.",
+      "**Don't** use Beacon Sand or Aground Amber as decoration; they mean shallow, at risk, or act now.",
+      "**Don't** add uppercase tracked kicker labels above headings.",
+      "**Don't** use emoji or icon-font glyphs."
+    ]
+  }
+}
