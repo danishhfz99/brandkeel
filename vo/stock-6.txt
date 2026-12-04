@@ -1,0 +1,1 @@
+The fix? A reorder point. Daily sales, times days to restock, plus a buffer. Hit that number, reorder. Want help? Book a free call.

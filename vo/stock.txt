@@ -1,0 +1,6 @@
+0|6|The 1.7 trillion dollar leak. And why it quietly sinks good brands.
+6|10|Every year, retailers worldwide lose about 1.7 trillion dollars to empty shelves and excess stock. That's over six percent of all sales.
+16|11|And most of it is empty shelves. Sixty-eight percent of that loss comes from running out. Shoppers rarely wait. They just buy from someone else.
+27|10|Running out hurts twice. You lose today's sale. And on marketplaces, a listing that keeps going out of stock can slip down the search.
+37|12|Too much stock is a leak too. In 2022, Peloton sat on 1.1 billion dollars of inventory, set aside 222 million for it, and lost 2.8 billion.
+49|11|The fix? A reorder point. Daily sales, times days to restock, plus a buffer. Hit that number, reorder. Want help? Book a free call.
