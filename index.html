@@ -175,6 +175,47 @@ footer{position:relative;background:#030C1A;color:var(--seamute);font-size:14px;
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer a{color:#E9EFF5}
 footer .mark span{color:#fff}
+/* logbook */
+.lb-head{display:grid;gap:16px;max-width:46em;margin-bottom:clamp(40px,5vw,64px)}
+.lb-sub{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:clamp(56px,7vw,96px) 0 22px;border-top:1px solid var(--line);padding-top:22px}
+.lb-sub h3{font-size:clamp(24px,2.4vw,32px)}
+.lb-sub span{color:var(--mute);font-size:15px}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vid{display:grid;gap:12px}
+.vid video{width:100%;aspect-ratio:4/5;border-radius:20px;background:var(--mist);border:1px solid var(--line);display:block;object-fit:cover}
+.vid b{font:700 19px/1.3 "Space Grotesk",sans-serif}.vid small{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--mist);border-radius:22px;padding:26px 24px;display:grid;gap:8px;align-content:start}
+.stat .n{font:700 clamp(40px,4.4vw,58px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.stat p{color:var(--ink);font-size:16px;line-height:1.5}
+.stat cite{font-style:normal;font-size:13px;color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;border:1px solid var(--line);border-radius:22px;padding:26px 24px 20px;display:grid;gap:12px;background:var(--card)}
+figure h4{margin:0;font:700 21px/1.3 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+figure svg{width:100%;height:auto;display:block;overflow:visible}
+figure svg .bar{transform-box:fill-box;transform-origin:bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.js figure:not(.in) svg .bar{transform:scaleY(.02)}
+figure svg text{font-family:Inter,sans-serif;fill:var(--mute);font-size:13px}
+figure svg text.v{font:700 16px "Space Grotesk",sans-serif;fill:var(--ink)}
+figcaption{font-size:13px;color:var(--mute)}
+.explain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ex{border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
+.ex h4{margin:0;font:700 20px/1.25 "Space Grotesk",sans-serif}
+.ex .f{background:var(--mist);border-radius:12px;padding:12px 14px;font:500 15px/1.45 "Space Grotesk",sans-serif;color:var(--tealink)}
+.ex p{color:var(--mute);font-size:15px;line-height:1.55}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.case{border-radius:22px;padding:24px;display:grid;gap:10px;align-content:start;background:var(--mist);border-top:4px solid var(--teal)}
+.case.warn{border-top-color:var(--sand)}
+.case .tag{font:500 13px/1 "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--tealink)}
+.case.warn .tag{color:#9A6A10}
+.case .big{font:700 40px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.case p{font-size:15px;line-height:1.55}
+.case .lesson{border-top:1px solid var(--line);padding-top:10px;color:var(--ink)}
+.case .lesson b{font-family:"Space Grotesk",sans-serif}
+.case a{font-size:13px;color:var(--mute)}
+.srcs ol{margin:12px 0 0;padding-left:20px;color:var(--mute);font-size:14px;display:grid;gap:6px}
+@media(max-width:980px){.vids,.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.charts{grid-template-columns:minmax(0,1fr)}.explain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:620px){.vids,.stats,.explain{grid-template-columns:minmax(0,1fr)}}
 /* reveal */
 .rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .rv:not(.in){opacity:.001;transform:translateY(28px)}
@@ -187,7 +228,7 @@ footer .mark span{color:#fff}
 <script>document.documentElement.classList.add('js')</script>
 <nav aria-label="Main">
   <a class="mark" href="#top" aria-label="Brandkeel home"><span>brandkeel</span><svg width="92" height="11" viewBox="0 0 96 11" aria-hidden="true"><path d="M1 2.5 H59 L67 9 L75 2.5 H95" fill="none" stroke="#13A89E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  <div class="links"><a href="#test">Keel test</a><a href="#what">What we do</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn solid" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener">Book a free call</a></div>
+  <div class="links"><a href="#test">Keel test</a><a href="#what">What we do</a><a href="#how">How it works</a><a href="#logbook">Logbook</a><a href="#pricing">Pricing</a><a class="btn solid" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener">Book a free call</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -313,6 +354,85 @@ footer .mark span{color:#fff}
     </div>
     <p class="note">Real figures, 1 Nov – 3 Dec 2026. Brand name left out.</p>
   </div>
+</div></section>
+
+<section class="band" id="logbook"><div class="wrap">
+  <div class="lb-head rv">
+    <p class="kick">The Logbook</p>
+    <h2>Field notes for brands that want to last.</h2>
+    <p class="lead">One-minute videos, plain-English explainers and real stories from bigger brands. Every number here has a source.</p>
+  </div>
+
+  <div class="lb-sub rv" style="margin-top:0"><h3>Watch · one minute each</h3><span>Sound off is fine. Every line is on screen.</span></div>
+  <div class="vids">
+    <div class="vid rv"><video src="media/stock.mp4" poster="media/stock.jpg" controls muted playsinline preload="none"></video><b>The $1.7 trillion leak</b><small>Why running out of stock, and holding too much, quietly sinks brands. With the Peloton story.</small></div>
+    <div class="vid rv"><video src="media/hero.mp4" poster="media/hero.jpg" controls muted playsinline preload="none"></video><b>How one cup built a $750M brand</b><small>Stanley's hero product, the risk of relying on one, and how Glossier found its next channel.</small></div>
+    <div class="vid rv"><video src="media/value.mp4" poster="media/value.jpg" controls muted playsinline preload="none"></video><b>What makes a brand worth buying?</b><small>Dollar Shave Club, Native and Gymshark, a warning from Allbirds, and the five things buyers pay for.</small></div>
+  </div>
+
+  <div class="lb-sub rv"><h3>Numbers every founder should know</h3><span>Sources at the bottom of this section.</span></div>
+  <div class="stats">
+    <div class="stat rv"><span class="n" data-to="1.7" data-pre="$" data-suf="T" data-dp="1">$1.7T</span><p>lost by retailers worldwide every year to empty shelves and excess stock. About 6.2% of all retail sales.</p><cite>IHL Group, 2026</cite></div>
+    <div class="stat rv"><span class="n" data-to="16.9" data-suf="%" data-dp="1">16.9%</span><p>of US retail sales were returned in 2024, worth $890B. For online clothing it is closer to 1 in 4 orders.</p><cite>NRF and Happy Returns, 2024; Coresight Research, 2023</cite></div>
+    <div class="stat rv"><span class="n">50–60%</span><p>of a typical private-label seller's Amazon sales goes back to Amazon in fees and ads.</p><cite>Marketplace Pulse</cite></div>
+    <div class="stat rv"><span class="n" data-to="29" data-pre="$">$29</span><p>lost, on average, on each new customer a brand wins through ads. Up 222% from $9 in 2013.</p><cite>SimplicityDX, 2022</cite></div>
+    <div class="stat rv"><span class="n">25–95%</span><p>more profit from keeping 5% more of your customers each year, in Bain's widely quoted research.</p><cite>Bain &amp; Company (F. Reichheld), via HBR</cite></div>
+    <div class="stat rv"><span class="n" data-to="29" data-suf="%">29%</span><p>of failed startups said running out of cash was one reason they closed.</p><cite>CB Insights, 101 founder post-mortems</cite></div>
+  </div>
+
+  <div class="lb-sub rv"><h3>In charts</h3><span>Real figures, drawn simply.</span></div>
+  <div class="charts">
+    <figure class="rv" id="ch1"><h4>One hero product, 10× the sales</h4>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Stanley yearly sales: 2019 $73M, 2020 $94M, 2022 $402M, 2023 about $750M projected.">
+        <line x1="0" y1="260" x2="520" y2="260" stroke="var(--line)" stroke-width="1.5"/>
+        <g><rect class="bar" x="20" y="235.4" width="96" height="24.6" rx="4" fill="#0B2545"><title>2019: $73M</title></rect><text class="v" x="68" y="225" text-anchor="middle">$73M</text><text x="68" y="282" text-anchor="middle">2019</text></g>
+        <g><rect class="bar" x="146" y="228.3" width="96" height="31.7" rx="4" fill="#0B2545"><title>2020: $94M</title></rect><text class="v" x="194" y="218" text-anchor="middle">$94M</text><text x="194" y="282" text-anchor="middle">2020</text></g>
+        <g><rect class="bar" x="272" y="124.3" width="96" height="135.7" rx="4" fill="#0B2545"><title>2022: $402M</title></rect><text class="v" x="320" y="114" text-anchor="middle">$402M</text><text x="320" y="282" text-anchor="middle">2022</text></g>
+        <g><rect class="bar" x="398" y="7" width="96" height="253" rx="4" fill="#E9B44C"><title>2023: about $750M (projected)</title></rect><text class="v" x="446" y="-4" text-anchor="middle">~$750M</text><text x="446" y="282" text-anchor="middle">2023*</text></g>
+      </svg>
+      <figcaption>Stanley's yearly sales, driven by the 40 oz Quencher. *2023 projected; 2021 not reported. Source: CNBC Make It, Dec 2023.</figcaption>
+    </figure>
+    <figure class="rv" id="ch2"><h4>Winning a new customer got 3× more expensive</h4>
+      <svg viewBox="0 0 520 300" role="img" aria-label="Average loss per new customer acquired: $9 in 2013, $29 in 2022.">
+        <line x1="0" y1="260" x2="520" y2="260" stroke="var(--line)" stroke-width="1.5"/>
+        <g><rect class="bar" x="70" y="183" width="140" height="77" rx="4" fill="#13A89E"><title>2013: $9 lost per new customer</title></rect><text class="v" x="140" y="172" text-anchor="middle">$9</text><text x="140" y="282" text-anchor="middle">2013</text></g>
+        <g><rect class="bar" x="310" y="12" width="140" height="248" rx="4" fill="#0B2545"><title>2022: $29 lost per new customer</title></rect><text class="v" x="380" y="2" text-anchor="middle">$29</text><text x="380" y="282" text-anchor="middle">2022</text></g>
+      </svg>
+      <figcaption>Average amount brands lose on each new customer's first order. That is why customers who come back matter so much. Source: SimplicityDX, 2022.</figcaption>
+    </figure>
+  </div>
+
+  <div class="lb-sub rv"><h3>Explained simply</h3><span>Four numbers we check in every brand.</span></div>
+  <div class="explain">
+    <div class="ex rv"><span class="kick">Stock</span><h4>Reorder point</h4><div class="f">Daily sales × days to restock + safety stock</div><p>Sell 20 a day, restocking takes 30 days, keep 150 spare: reorder when you hit 750. Set it for every best seller.</p></div>
+    <div class="ex rv"><span class="kick">Margin</span><h4>What one order really earns</h4><div class="f">Price − product − fees − shipping − ad cost per order</div><p>$40 − $12 − $8 − $6 − $9 leaves $5. If this is below zero, more sales means more loss.</p></div>
+    <div class="ex rv"><span class="kick">Risk</span><h4>Hero share</h4><div class="f">Top product sales ÷ total sales</div><p>A hero is great. Over half your sales from one product means one stock-out or copycat can hit the whole brand. Start a second hero early.</p></div>
+    <div class="ex rv"><span class="kick">Value</span><h4>Repeat rate</h4><div class="f">Customers who bought 2+ times ÷ all customers</div><p>Buyers and investors pay more for brands whose customers come back. It is the cheapest growth there is.</p></div>
+  </div>
+
+  <div class="lb-sub rv"><h3>Real cases, bigger brands</h3><span>What happened, and what a small brand can take from it.</span></div>
+  <div class="cases">
+    <div class="case rv"><span class="tag">Hero product · Stanley</span><span class="big">$73M → ~$750M</span><p>One tumbler, the 40 oz Quencher, took yearly sales roughly 10× in four years (2019 to 2023, projected).</p><p class="lesson"><b>Lesson:</b> when one product takes off, feed it: stock, ads and reviews first.</p><a href="https://www.cnbc.com/make-it/2023/12/23/how-a-40-ounce-cup-turned-stanley-into-a-750-million-a-year-business.html" target="_blank" rel="noopener">CNBC Make It</a></div>
+    <div class="case rv"><span class="tag">New channel · Glossier</span><span class="big">~$100M</span><p>After mostly selling direct, Glossier entered about 600 Sephora stores in 2023. Sephora sales hit about $100M in year one; total sales rose an estimated 73%.</p><p class="lesson"><b>Lesson:</b> when one channel stalls, the next one can restart growth.</p><a href="https://research.contrary.com/company/glossier" target="_blank" rel="noopener">Contrary Research</a></div>
+    <div class="case rv"><span class="tag">Community · Gymshark</span><span class="big">£1B+</span><p>In 2020 General Atlantic paid £200M for 21% of the fitness brand, valuing it above £1B, eight years after it started.</p><p class="lesson"><b>Lesson:</b> a loyal community is an asset buyers pay for.</p><a href="https://www.drapersonline.com/news/gymshark-secures-investment-in-1bn-deal" target="_blank" rel="noopener">Drapers</a></div>
+    <div class="case rv"><span class="tag">Fast exit · Native</span><span class="big">$100M cash</span><p>Procter &amp; Gamble bought the natural deodorant brand in 2017, about two years after it launched.</p><p class="lesson"><b>Lesson:</b> a focused product line with clear growth can sell early.</p><a href="https://techcrunch.com/2017/11/15/procter-gamble-just-bought-this-venture-backed-deodorant-startup-for-100-million-cash/" target="_blank" rel="noopener">TechCrunch</a></div>
+    <div class="case rv"><span class="tag">Repeat buyers · Dollar Shave Club</span><span class="big">$1B</span><p>Unilever paid $1B cash in 2016, about 6.6× the brand's ~$152M sales in 2015. It had over 3 million subscription members.</p><p class="lesson"><b>Lesson:</b> customers who come back on their own raise what a brand is worth.</p><a href="https://www.imd.org/research-knowledge/strategy/articles/unilever-buys-dollar-shave-club/" target="_blank" rel="noopener">IMD Business School</a></div>
+    <div class="case warn rv"><span class="tag">Warning · Peloton</span><span class="big">$1.1B of stock</span><p>Betting on pandemic demand, Peloton held about 4× more stock in two years. In fiscal 2022 it set aside $222M for stock it could not sell above cost and lost $2.8B.</p><p class="lesson"><b>Lesson:</b> too much stock is a leak too. Plan buying from real sales.</p><a href="https://storehero.ai/what-happened-to-allbirds/" target="_blank" rel="noopener">Peloton 10-K, via StoreHero</a></div>
+    <div class="case warn rv"><span class="tag">Warning · Allbirds</span><span class="big">$4B+ → ?</span><p>Worth over $4B on its first day as a public company. Then gross margin fell from 52.9% to 43.5% in 2022, and cash fell from $288.6M (2021) to $26.7M (end of 2025).</p><p class="lesson"><b>Lesson:</b> hype is not value. Margin and cash are.</p><a href="https://storehero.ai/what-happened-to-allbirds/" target="_blank" rel="noopener">Allbirds filings, via StoreHero</a></div>
+  </div>
+
+  <details class="srcs rv" style="margin-top:40px"><summary>All sources</summary>
+    <ol>
+      <li><a href="https://www.ihlservices.com/product/inventory-distortion-study-2026/" target="_blank" rel="noopener">IHL Group, Inventory Distortion Study 2026</a>; 2023 split from <a href="https://chainstoreage.com/study-global-retail-losses-due-inventory-distortion-hit-177-trillion" target="_blank" rel="noopener">Chain Store Age</a></li>
+      <li><a href="https://nrf.com/media-center/press-releases/nrf-and-happy-returns-report-2024-retail-returns-total-890-billion" target="_blank" rel="noopener">NRF and Happy Returns, 2024 returns report</a>; Coresight Research, The True Cost of Apparel Returns (2023)</li>
+      <li><a href="https://www.marketplacepulse.com/articles/amazon-fees-only-go-up" target="_blank" rel="noopener">Marketplace Pulse, Amazon Fees Only Go Up</a></li>
+      <li><a href="https://www.simplicitydx.com/blogs/press-release-brands-losing-a-record-29-for-each-new-customer-acquired" target="_blank" rel="noopener">SimplicityDX, Brands losing a record $29 for each new customer</a></li>
+      <li><a href="https://hbr.org/2014/10/the-value-of-keeping-the-right-customers" target="_blank" rel="noopener">HBR, The Value of Keeping the Right Customers (2014)</a>, citing Bain's F. Reichheld. The original 1990 study gave 25–85%.</li>
+      <li><a href="https://s3-us-west-2.amazonaws.com/cbi-content/research-reports/The-20-Reasons-Startups-Fail.pdf" target="_blank" rel="noopener">CB Insights, The Top 20 Reasons Startups Fail</a></li>
+      <li>Brand cases: CNBC Make It; Contrary Research; Drapers; Private Equity Wire; TechCrunch; IMD; Multiples.vc; StoreHero, using Peloton and Allbirds SEC filings.</li>
+    </ol>
+    <p>Figures as reported by each source. Planning information only, not financial or investment advice.</p>
+  </details>
 </div></section>
 
 <section class="band" id="pricing"><div class="wrap">
@@ -466,7 +586,7 @@ S.forEach(s=>s.addEventListener('input',upd));upd();
 
 /* reveal + ring */
 const ring=()=>{$('arc').setAttribute('stroke-dasharray',`${(414.7*.35).toFixed(1)} 414.7`)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='samplecard')ring();io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='samplecard')ring();const nn=e.target.querySelector&&e.target.querySelector('.n[data-to]');if(nn&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const to=+nn.dataset.to,dp=+(nn.dataset.dp||0),pre=nn.dataset.pre||'',suf=nn.dataset.suf||'',t0=performance.now();(function st(now){const p=Math.min(1,(now-t0)/1400),v=to*(1-Math.pow(1-p,3));nn.textContent=pre+v.toFixed(dp)+suf;if(p<1)requestAnimationFrame(st)})(t0)}io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 if(still){document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));ring()}
 }
