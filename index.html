@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandkeel</title>
+<meta name="description" content="Brandkeel is a co-builder for small consumer brands: an operator and advisor who has been there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed but alive: a studio site that moves like water
+   IDEA a boat at the waterline: sales are what shows, the keel (stock, margin, cash, channels) keeps it upright
+   PICTURE a live ocean in the hero (waves, bobbing boat, bubbles along the keel) + an interactive keel test that tilts the boat
+   COLOUR white or deep night ground, sea navy fields, teal sail, sand for what matters
+   TYPE Space Grotesk 700 display + Inter text (the brand's own pair)
+   LAYOUT full-bleed scene with the title in its quiet sky corner; bento of moving tiles; phone stacks title, scene, buttons */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#061428);--ink:light-dark(#0B2545,#E9EFF5);--mute:light-dark(#4B5A6B,#9DB0C4);--line:light-dark(#DCE4EC,#1A3354);--mist:light-dark(#EEF4F8,#0A1F3B);--card:light-dark(#ffffff,#0A1C36);--sea:light-dark(#0A2240,#030C1A);--seaink:#E9EFF5;--seamute:#A9BCD0;--teal:#13A89E;--tealink:light-dark(#0E7C74,#3CC7BC);--sand:#E9B44C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7.6vw,108px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(64px,9vw,132px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--mute);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 "Space Grotesk",sans-serif;text-decoration:none;border:1.5px solid currentColor;transition:transform .25s,background .25s,color .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.sand{background:var(--sand);color:#0B2545;border-color:var(--sand)}
+.btn.sand:hover{background:#fff;border-color:#fff}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.kick{font:500 14px/1.4 "Space Grotesk",sans-serif;color:var(--tealink)}
+/* nav: floating glass pill */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:10;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.mark{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.mark span{font:700 21px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.mark svg{margin-top:2px}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:42px;padding:0 18px;font-size:15px;color:var(--bg)}
+/* hero: live ocean */
+.hero{position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .copy{position:relative;z-index:2;max-width:1240px;margin-inline:auto;padding:clamp(108px,14vh,150px) max(5vw,16px) clamp(300px,30vw,400px);display:grid;gap:22px;justify-items:start}
+.hero .copy h1,.hero .copy .lead{max-width:min(100%,11.5em)}.hero .copy .lead{max-width:28em}
+.hero .lead{max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.cue{position:absolute;z-index:2;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--seamute);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue i{width:1.5px;height:28px;background:linear-gradient(var(--sand),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.marq{background:var(--sea);color:var(--seaink);overflow:hidden;border-top:1px solid #1E3A5F;border-bottom:1px solid #1E3A5F}
+.marq .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marq span{font:500 clamp(18px,2vw,24px)/1 "Space Grotesk",sans-serif;padding:22px 0;white-space:nowrap;display:flex;align-items:center}
+.marq span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);margin:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* keel test */
+.test{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ctrls{display:grid;gap:22px;margin-top:32px}
+.ctrl{display:grid;gap:8px}
+.ctrl label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:500}
+.ctrl output{font:700 16px "Space Grotesk",sans-serif;color:var(--tealink);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--teal)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:2px solid var(--teal);margin-top:-10px;box-shadow:0 2px 8px rgba(11,37,69,.18)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:var(--mist);border:1px solid var(--line)}
+.stage svg{display:block;width:100%;height:auto}
+.readout{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.readout .sc{font:700 clamp(52px,6vw,76px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.readout .sc small{font:500 15px Inter,sans-serif;letter-spacing:0;color:var(--mute)}
+.verdict{max-width:15em;text-align:right;font:500 16px/1.35 "Space Grotesk",sans-serif}
+.verdict span{display:block;font:400 14px/1.45 Inter,sans-serif;color:var(--mute);margin-top:4px}
+#hullg,#keelg{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.testnote{font-size:13px;color:var(--mute);margin-top:12px}
+/* bento */
+.sea{background:var(--sea);color:var(--seaink)}
+.sea .lead{color:var(--seamute)}
+.sea .kick{color:#3CC7BC}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:48px}
+.tile{position:relative;border-radius:24px;background:#0E2A4C;border:1px solid #1E3A5F;padding:26px;display:grid;gap:10px;align-content:start;overflow:hidden;transition:transform .35s,border-color .35s}
+.tile:hover{transform:translateY(-4px);border-color:#2E5A86}
+.tile p{color:var(--seamute);font-size:15px}
+.tile svg{width:100%;height:120px;margin-bottom:8px}
+.t1{grid-column:span 3;grid-row:span 2}.t1 svg{height:220px}
+.t2,.t3{grid-column:span 3}
+.t4,.t5{grid-column:span 3}
+@media(min-width:1000px){.t2,.t3{grid-column:span 3}.t4,.t5{grid-column:span 3}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 3.6s ease-in-out infinite}
+@keyframes grow{0%,8%{transform:scaleY(.15)}45%,80%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.draw{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 4s ease-in-out infinite}
+@keyframes draw{40%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-200}}
+.fan{transform-box:fill-box;transform-origin:bottom left;animation:fan 4s ease-in-out infinite}
+@keyframes fan{0%,15%,100%{transform:rotate(0)}45%,75%{transform:rotate(var(--r))}}
+.fill{transform-box:fill-box;transform-origin:bottom;animation:fillup 4.5s ease-in-out infinite}
+@keyframes fillup{0%{transform:scaleY(.2)}10%{transform:scaleY(.2)}50%,85%{transform:scaleY(1)}100%{transform:scaleY(.2)}}
+.light{background:var(--mist)}
+.light .tile{background:#fff;border-color:var(--line)}
+.light .tile:hover{border-color:#9FD9D3;box-shadow:0 18px 40px -24px rgba(11,37,69,.35)}
+.light .tile p{color:var(--mute)}
+.close{background:linear-gradient(#fff,var(--mist))}
+/* who */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.who div{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:28px;display:grid;gap:8px;align-content:start}
+.who b{font:700 clamp(26px,3vw,38px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.025em}
+.who span{color:var(--mute);font-size:15px}
+/* route */
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:56px}
+.rail{position:absolute;left:12px;right:12px;top:11px;height:2px;background:linear-gradient(90deg,var(--teal),var(--sand))}
+.token{position:absolute;top:-13px;left:0;width:30px;height:26px;animation:sail 9s ease-in-out infinite}
+@keyframes sail{0%{left:0}30%,40%{left:calc(50% - 15px)}70%,100%{left:calc(100% - 30px)}}
+.stop{position:relative;display:grid;gap:12px;padding-top:48px}
+.stop::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.stop:last-child::before{border-color:var(--sand);background:var(--sand)}
+.stop p{color:var(--mute)}
+/* sample */
+.mistband{background:var(--mist)}
+.sample{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center}
+.ring{width:160px;height:160px}
+#arc{transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1)}
+.find{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.find li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:14px;align-items:baseline}
+.find b{font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.find span{font-size:15px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:48px}
+.plan{position:relative;border:1px solid var(--line);background:var(--card);border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;gap:18px;align-content:start;overflow:hidden}
+.plan.main{background:var(--sea);color:var(--seaink);border-color:#1E3A5F}
+.plan.main::before{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(19,168,158,.35),transparent 65%);animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{to{transform:translate(-60px,50px)}}
+.plan>*{position:relative}
+.plan .amt{font:700 clamp(52px,6.4vw,80px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.plan .amt small{font:400 17px Inter,sans-serif;letter-spacing:0;opacity:.75}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.68em;width:10px;height:2px;background:var(--teal)}
+.plan.main li::before{background:var(--sand)}
+.was{color:var(--seamute);font-size:15px}
+/* founder */
+.founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.cv li:hover{padding-left:10px}
+.cv b{font:500 15px/1.5 "Space Grotesk",sans-serif;color:var(--tealink)}
+/* faq */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:500 18px/1.4 "Space Grotesk",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--tealink);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:10px;max-width:40em}
+/* close */
+.close{position:relative;overflow:hidden}
+.close canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;display:block;pointer-events:none}
+.close .wrap{position:relative;display:grid;gap:28px;padding-bottom:150px}
+.close h2{font-size:clamp(42px,6.4vw,88px);max-width:11em}
+footer{position:relative;background:#030C1A;color:var(--seamute);font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#E9EFF5}
+footer .mark span{color:#fff}
+/* reveal */
+.rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv:not(.in){opacity:.001;transform:translateY(28px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv:not(.in){opacity:1;transform:none}}
+@media(max-width:980px){.links a:not(.btn){display:none}.test,.sample,.founder,.split{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.t1{grid-column:span 2;grid-row:auto}.t1 svg{height:160px}.t2,.t3,.t4,.t5{grid-column:span 1}}
+@media(max-width:700px){.who{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:8px}.rail{left:11px;right:auto;top:12px;bottom:12px;width:2px;height:auto;background:linear-gradient(180deg,var(--teal),var(--sand))}.token{display:none}.stop{padding:0 0 28px 48px}.price{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:minmax(0,1fr);justify-items:start}.cv li{grid-template-columns:minmax(0,1fr);gap:4px}.bento{grid-template-columns:minmax(0,1fr)}.t1,.t2,.t3,.t4,.t5{grid-column:auto}.hero .copy{padding-bottom:540px}.readout{position:static;padding:20px 20px 0}.verdict{text-align:left}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<nav aria-label="Main">
+  <a class="mark" href="#top" aria-label="Brandkeel home"><span>brandkeel</span><svg width="92" height="11" viewBox="0 0 96 11" aria-hidden="true"><path d="M1 2.5 H59 L67 9 L75 2.5 H95" fill="none" stroke="#13A89E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <div class="links"><a href="#test">Keel test</a><a href="#what">What we do</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a class="btn solid" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener">Book a free call</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1>Grow steady.<br>Get valued.</h1>
+    <p class="lead">Brandkeel is a co-builder for small consumer brands. An operator and advisor who works on the part nobody sees: the stock, margins, cash and channels that keep a brand upright as it grows.</p>
+    <div class="ctas"><a class="btn solid" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener">Book a free consultation <span class="arr">→</span></a><a class="btn" href="#test">Test your keel</a></div>
+  </div>
+
+</header>
+
+<div class="marq" aria-label="What we watch every month"><div class="track" id="track"></div></div>
+
+<section class="band" id="test"><div class="wrap test">
+  <div class="rv">
+    <p class="kick">Try it · 30 seconds</p>
+    <h2 style="margin-top:12px">How steady is your brand?</h2>
+    <p class="lead" style="margin-top:18px">Move the sliders to match your business. Watch what happens to the boat.</p>
+    <div class="ctrls">
+      <div class="ctrl"><label for="s1">Orders from your best seller <output id="o1"></output></label><input id="s1" type="range" min="10" max="90" value="59"></div>
+      <div class="ctrl"><label for="s2">Orders cancelled or returned <output id="o2"></output></label><input id="s2" type="range" min="0" max="40" value="22"></div>
+      <div class="ctrl"><label for="s3">Places you sell <output id="o3"></output></label><input id="s3" type="range" min="1" max="5" value="1"></div>
+      <div class="ctrl"><label for="s4">Weeks of stock on your best seller <output id="o4"></output></label><input id="s4" type="range" min="0" max="12" value="3"></div>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="stage">
+      <div class="readout"><div class="sc"><span id="score">35</span><small> / 100</small></div><div class="verdict" id="verdict"></div></div>
+      <svg viewBox="0 0 600 460" role="img" aria-label="A boat that leans more as the score falls">
+        <defs><linearGradient id="dw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123A63"/><stop offset="1" stop-color="#0A2240"/></linearGradient><linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1BC2B6"/><stop offset="1" stop-color="#0E8A81"/></linearGradient></defs>
+        <rect x="0" y="300" width="600" height="160" fill="url(#dw)"/>
+        <g id="hullg" style="transform-origin:330px 300px">
+          <g id="keelg" style="transform-origin:330px 312px"><path d="M318 312 L342 312 L336 420 L324 420 Z" fill="#E9EFF5"/><ellipse cx="330" cy="424" rx="34" ry="9" fill="#E9B44C"/></g>
+          <line x1="330" y1="130" x2="330" y2="292" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M335 136 L335 278 L440 278 Q395 200 335 136 Z" fill="url(#sl)"/>
+          <path d="M325 152 L325 278 L262 278 Q295 210 325 152 Z" fill="#fff" stroke="var(--line)"/>
+          <path d="M228 288 L448 288 Q428 318 400 320 L262 320 Q236 316 228 288 Z" fill="var(--ink)"/>
+          <path d="M228 288 L448 288 L446 293 L230 293 Z" fill="#13A89E"/>
+        </g>
+        <path d="M0 300 Q30 294 60 300 T120 300 T180 300 T240 300 T300 300 T360 300 T420 300 T480 300 T540 300 T600 300" fill="none" stroke="#13A89E" stroke-width="2"/>
+      </svg>
+    </div>
+    <p class="testnote">A rough guide only. The free Health Check uses your real sales data.</p>
+  </div>
+</div></section>
+
+<section class="band light" id="what"><div class="wrap">
+  <div class="rv" style="display:grid;gap:18px;max-width:46em">
+    <p class="kick">What we do</p>
+    <h2>Most brands don't sink from a bad product. They tip over quietly.</h2>
+    <p class="lead">A best seller runs dry, ad costs creep up, returns eat the margin. We work below the waterline, every month, so growth has something solid under it.</p>
+  </div>
+  <div class="bento">
+    <div class="tile t1 rv">
+      <svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <rect class="bar" x="20" y="100" width="28" height="50" rx="5" fill="#13A89E" style="animation-delay:0s"/>
+        <rect class="bar" x="66" y="84" width="28" height="66" rx="5" fill="#13A89E" style="animation-delay:.12s"/>
+        <rect class="bar" x="112" y="70" width="28" height="80" rx="5" fill="#13A89E" style="animation-delay:.24s"/>
+        <rect class="bar" x="158" y="52" width="28" height="98" rx="5" fill="#13A89E" style="animation-delay:.36s"/>
+        <rect class="bar" x="204" y="36" width="28" height="114" rx="5" fill="#13A89E" style="animation-delay:.48s"/>
+        <rect class="bar" x="250" y="14" width="28" height="136" rx="5" fill="#E9B44C" style="animation-delay:.6s"/>
+        <line x1="10" y1="151" x2="290" y2="151" stroke="#C9D6E2" stroke-width="2"/></svg>
+      <p class="kick">Strategy</p><h3 style="font-size:clamp(22px,2.4vw,30px)">Growth you can hold on to</h3><p>What to sell, where, and at what price. Which products to back and which to let go. A plan for the next quarter, not the next viral moment.</p>
+    </div>
+    <div class="tile t2 rv">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><g stroke="#C9D6E2" stroke-width="2"><line x1="150" y1="60" x2="50" y2="24"/><line x1="150" y1="60" x2="250" y2="24"/><line x1="150" y1="60" x2="50" y2="98"/><line x1="150" y1="60" x2="250" y2="98"/></g><circle cx="150" cy="60" r="16" fill="#E9B44C"/><circle class="pulse" cx="50" cy="24" r="10" fill="#13A89E"/><circle class="pulse" cx="250" cy="24" r="10" fill="#13A89E" style="animation-delay:.6s"/><circle class="pulse" cx="50" cy="98" r="10" fill="#13A89E" style="animation-delay:1.2s"/><circle class="pulse" cx="250" cy="98" r="10" fill="#13A89E" style="animation-delay:1.8s"/></svg>
+      <p class="kick">Channels</p><h3>Where you sell</h3><p>Marketplaces, your own store, quick commerce, retail and distribution. One channel is one point of failure.</p>
+    </div>
+    <div class="tile t3 rv">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect x="90" y="6" width="120" height="108" rx="10" fill="#F4F8FB" stroke="#C9D6E2" stroke-width="2"/><g stroke="#13A89E" stroke-width="5" stroke-linecap="round"><line class="draw" x1="108" y1="32" x2="192" y2="32"/><line class="draw" x1="108" y1="52" x2="176" y2="52" style="animation-delay:.3s"/><line class="draw" x1="108" y1="72" x2="186" y2="72" style="animation-delay:.6s"/></g><line class="draw" x1="108" y1="94" x2="150" y2="94" stroke="#E9B44C" stroke-width="5" stroke-linecap="round" style="animation-delay:.9s"/></svg>
+      <p class="kick">Numbers</p><h3>A monthly health report</h3><p>Sales, margins, stock and cash in one plain report, with the three things to fix next.</p>
+    </div>
+    <div class="tile t4 rv">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><rect class="fan" x="100" y="20" width="110" height="86" rx="8" fill="#E3ECF4" stroke="#C9D6E2" style="--r:-14deg"/><rect class="fan" x="100" y="20" width="110" height="86" rx="8" fill="#D3E1EC" stroke="#C9D6E2" style="--r:-7deg"/><rect x="100" y="20" width="110" height="86" rx="8" fill="#E9EFF5"/><path d="M114 88 L136 70 L152 78 L190 42" fill="none" stroke="#13A89E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="190" cy="42" r="5" fill="#E9B44C"/></svg>
+      <p class="kick">Capital</p><h3>Investor readiness</h3><p>Your story, your pitch deck and the drivers of value, ready before you raise or sell.</p>
+    </div>
+    <div class="tile t5 rv">
+      <svg viewBox="0 0 300 120" aria-hidden="true"><g fill="#E3ECF4" stroke="#C9D6E2" stroke-width="2"><rect x="70" y="20" width="50" height="94" rx="6"/><rect x="128" y="20" width="50" height="94" rx="6"/><rect x="186" y="20" width="50" height="94" rx="6"/></g><rect class="fill" x="74" y="40" width="42" height="70" rx="4" fill="#13A89E"/><rect class="fill" x="132" y="56" width="42" height="54" rx="4" fill="#13A89E" style="animation-delay:.4s"/><rect class="fill" x="190" y="30" width="42" height="80" rx="4" fill="#E9B44C" style="animation-delay:.8s"/><line x1="60" y1="62" x2="246" y2="62" stroke="#0B2545" stroke-dasharray="4 5"/></svg>
+      <p class="kick">Operations</p><h3>Sourcing and stock</h3><p>Suppliers, reorder points and stock plans, so best sellers never run out at the worst moment.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="who"><div class="wrap">
+  <h2 class="rv">Built for founder-led product brands.</h2>
+  <div class="who">
+    <div class="rv"><b>$100k–$3M</b><span>a year in sales, past the first spark and not yet a company with a finance team</span></div>
+    <div class="rv"><b>US · Europe · SE Asia</b><span>we work across time zones, mostly in writing, with one call a month</span></div>
+    <div class="rv"><b>Things people hold</b><span>fashion, accessories, jewellery, footwear, beauty, home and food</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="wrap">
+  <h2 class="rv">How it works</h2>
+  <div class="route">
+    <div class="rail"><svg class="token" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 1 L15 18 L27 18 Z" fill="#13A89E"/><path d="M13 5 L13 18 L5 18 Z" fill="#E9EFF5" stroke="#9DB0C4"/><path d="M2 20 L28 20 L24 25 L6 25 Z" fill="#0B2545"/></svg></div>
+    <div class="stop rv"><span class="kick">Start here · free</span><h3>Brand Health Check</h3><p>Send a sales export. We return a health score, the three biggest leaks in your business, and what fixing each one is worth.</p></div>
+    <div class="stop rv"><span class="kick">Every month</span><h3>Co-building</h3><p>A fresh report and a call. We watch the numbers with you, plan stock, test prices and work through the hard calls.</p></div>
+    <div class="stop rv"><span class="kick">When you're ready</span><h3>Get valued</h3><p>Pitch deck, investor story and a clear view of what the brand is worth, before you raise, take on a partner or sell.</p></div>
+  </div>
+</div></section>
+
+<section class="band mistband" id="sample"><div class="wrap sample">
+  <div class="rv" style="display:grid;gap:18px">
+    <p class="kick">A real example</p>
+    <h2>What a Health Check finds</h2>
+    <p class="lead">The first check we ran was on our founder's own jewellery brand, in its first month on a new marketplace. Fast start, fragile base.</p>
+  </div>
+  <div class="rv" id="samplecard">
+    <div class="card">
+      <svg class="ring" viewBox="0 0 160 160" aria-label="Health score 35 out of 100">
+        <circle cx="80" cy="80" r="66" fill="none" stroke="var(--line)" stroke-width="12"/>
+        <circle id="arc" cx="80" cy="80" r="66" fill="none" stroke="var(--sand)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 414.7" transform="rotate(-90 80 80)"/>
+        <text x="80" y="86" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="46" fill="var(--ink)" id="ringn">35</text>
+        <text x="80" y="110" text-anchor="middle" font-size="13" fill="var(--mute)" font-family="Inter">out of 100</text>
+      </svg>
+      <ul class="find">
+        <li><b>42 → 7</b><span>daily orders, the day the hero product sold out. About 400 orders were missed before stock came back.</span></li>
+        <li><b>59%</b><span>of all orders came from one product. One listing problem could stop most of the business.</span></li>
+        <li><b>21.6%</b><span>of orders were cancelled or sent back. Each one still cost ad spend and shipping.</span></li>
+      </ul>
+    </div>
+    <p class="note">Real figures, 1 Nov – 3 Dec 2026. Brand name left out.</p>
+  </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+  <h2 class="rv" style="max-width:14em">One plan. A founding price for the first ten.</h2>
+  <div class="price">
+    <div class="plan main rv">
+      <span style="color:var(--sand);font-weight:600">Founding 10</span>
+      <div class="amt">$49<small> / month</small></div>
+      <p class="was">Locked for as long as you stay. Our standard price will be $99.</p>
+      <ul><li>Monthly brand health report</li><li>Monthly call with your advisor</li><li>Questions answered in writing between calls</li><li>Stock and reorder plan for your best sellers</li></ul>
+      <a class="btn sand" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener" style="justify-self:start">Book a free consultation <span class="arr">→</span></a>
+    </div>
+    <div class="plan rv">
+      <span style="color:var(--tealink);font-weight:600">When you need more</span>
+      <h3 style="font-size:clamp(26px,2.8vw,36px)">Projects, priced on request</h3>
+      <ul><li>Pitch deck and investor story</li><li>Fundraise or exit readiness</li><li>Entering retail and distribution</li><li>Sourcing products from India</li></ul>
+      <p style="color:var(--mute)">Scoped together, with a fixed price before any work starts.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band mistband" id="founder"><div class="wrap founder">
+  <div class="rv" style="display:grid;gap:18px">
+    <p class="kick">Who you work with</p>
+    <h2>An operator, not a consultant.</h2>
+    <p class="lead">Brandkeel is founded by Danish Hafiz. The advice comes from someone who has carried the stock, sat across from investors and still runs his own brands today.</p>
+  </div>
+  <ul class="cv rv">
+    <li><b>Consumer brands</b><span>More than ten years building and selling consumer products.</span></li>
+    <li><b>Distribution</b><span>Headed regional distribution for a footwear brand.</span></li>
+    <li><b>Online</b><span>Marketplaces and quick commerce, from first listing to daily ads.</span></li>
+    <li><b>Capital</b><span>Investor calls, pitch decks, stake sales and acquisitions.</span></li>
+    <li><b>Founder</b><span>Runs two jewellery brands of his own, with the wins and the mistakes.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap split">
+  <h2 class="rv">Questions founders ask</h2>
+  <div class="rv">
+    <details><summary>Do you need access to my accounts?</summary><p>No. A sales or orders export from your store or marketplace is enough to start. Rough figures for costs and ad spend help, and ranges are fine.</p></details>
+    <details><summary>Which channels do you work with?</summary><p>Amazon, Shopify, Etsy, Shopee, Lazada, TikTok Shop, wholesale and retail. If you can export it, we can read it.</p></details>
+    <details><summary>What happens to my data?</summary><p>It is used only to prepare your report and is never shared or shown to anyone else without your written permission.</p></details>
+    <details><summary>How do calls work across time zones?</summary><p>Most of the work happens in writing. The monthly call is booked at a time that suits you.</p></details>
+    <details><summary>Is this financial or investment advice?</summary><p>No. Scores and value ranges are planning tools to help you run the business, not financial or investment advice.</p></details>
+  </div>
+</div></section>
+
+<section class="band light close" id="check">
+  <canvas id="sea2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="rv">Book a free 30-minute consultation.</h2>
+    <p class="lead rv">Pick a time that suits you. Tell us a little about your brand, and we will come to the call with a first read on where it stands, the biggest leaks, and what to fix first. No pitch, no pressure.</p>
+    <div class="ctas rv"><a class="btn sand" href="https://cal.com/brandkeel/consultation" target="_blank" rel="noopener">Book a free consultation <span class="arr">→</span></a><a class="btn" href="https://www.linkedin.com/company/brandkeel" target="_blank" rel="noopener">Or message us on LinkedIn</a></div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <a class="mark" href="#top" aria-label="Back to top"><span>brandkeel</span><svg width="92" height="11" viewBox="0 0 96 11" aria-hidden="true"><path d="M1 2.5 H59 L67 9 L75 2.5 H95" fill="none" stroke="#13A89E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <span>Grow steady. Get valued.</span>
+  <a href="https://www.linkedin.com/company/brandkeel">LinkedIn</a>
+  <span>© 2026 Brandkeel</span>
+</div></footer>
+
+<script>
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* resolve theme colours for canvas */
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let C={};const readC=()=>{C={ink:col('--ink'),bg:col('--bg'),sea:col('--sea'),mute:col('--mute'),mist:col('--mist')}};readC();
+new MutationObserver(readC).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readC);
+
+/* marquee */
+const words=['Stock cover','Margin per order','Return rate','Ad cost per sale','Cash runway','Channel mix','Hero product share','Reorder points','Repeat buyers','Price tests'];
+const half=words.map(w=>`<span>${w}</span>`).join('');
+document.getElementById('track').innerHTML=half+half;
+
+/* ocean scene */
+function ocean(cv,opt){
+  const x=cv.getContext('2d');let W=0,H=0,dpr=1,mx=0,tm=0;
+  const bubbles=Array.from({length:26},(_,i)=>({o:(i*37%100)/100,s:.3+(i*13%10)/14,r:1.2+(i*7%5)/2,d:(i%5)-2}));
+  const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+  const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(cv);
+  if(opt.boat)addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)});
+  const wave=(px,t,a)=>Math.sin(px*.012+t*1.1)*a+Math.sin(px*.027-t*1.7)*a*.45+Math.sin(px*.005+t*.6)*a*.8;
+  function frame(t){
+    if(!W)return;x.clearRect(0,0,W,H);
+    const narrow=W<640,amp=narrow?5:7;let wl=H*opt.wl;if(opt.boat){const cp=cv.parentElement.querySelector('.copy .ctas');const cb=cp?cp.offsetTop+cp.offsetHeight+cp.parentElement.offsetTop:H*.5;wl=narrow?cb+210:Math.max(cb+60,H*.6)}
+    if(opt.sun){x.fillStyle='rgba(233,180,76,.9)';x.beginPath();x.arc(W*(narrow?.82:.86),H*(narrow?.62:.24),Math.min(W,H)*.045,0,7);x.fill();x.strokeStyle='rgba(233,180,76,.3)';x.lineWidth=1.5;[1.7,2.5].forEach(k=>{x.beginPath();x.arc(W*(narrow?.82:.86),H*(narrow?.62:.24),Math.min(W,H)*.045*k+Math.sin(t*1.2)*2,0,7);x.stroke()})}
+    // back wave band
+    x.fillStyle='rgba(19,168,158,.14)';x.beginPath();x.moveTo(0,H);for(let px=0;px<=W;px+=8)x.lineTo(px,wl-10+wave(px+300,t*.8,amp*1.2));x.lineTo(W,H);x.fill();
+    // deep water
+    const g=x.createLinearGradient(0,wl,0,H);g.addColorStop(0,'#123A63');g.addColorStop(1,C.sea);x.fillStyle=g;
+    x.beginPath();x.moveTo(0,H);for(let px=0;px<=W;px+=8)x.lineTo(px,wl+wave(px,t,amp));x.lineTo(W,H);x.fill();
+    if(opt.boat){
+      const cx=W*(narrow?.66:.7),hw=Math.min(W*(narrow?.2:.12),190),kb=Math.min(H*.93,wl+(H-wl)*.92);
+      const bob=wave(cx,t,amp),tilt=Math.sin(t*.8)*.025+mx*.05;
+      // labels and leaders
+      const names=narrow?['Stock','Margin','Cash','Channels']:['Stock that never runs dry','Margin on every order','Cash you can see','More than one channel'];
+      const lx=Math.max(16,(W-1240)/2+W*.05);
+      x.font=`500 ${narrow?13:15}px Inter, sans-serif`;
+      names.forEach((n,i)=>{const y=wl+(kb-wl)*(.28+i*.17);x.strokeStyle='rgba(233,239,245,.22)';x.setLineDash([2,6]);x.beginPath();x.moveTo(lx,y);x.lineTo(cx-20,y);x.stroke();x.setLineDash([]);x.fillStyle='#E9EFF5';x.fillText(n,lx,y-10);x.fillStyle='#E9B44C';x.beginPath();x.arc(cx-12,y,4+Math.sin(t*2+i)*.8,0,7);x.fill()});
+      x.fillStyle='#9DB0C4';x.font='13px Inter, sans-serif';x.fillText('What keeps it upright',lx,wl+(kb-wl)*.12);
+      // bubbles
+      bubbles.forEach(b=>{const y=kb-((b.o+t*.05*b.s)%1)*(kb-wl-10);const bx=cx+b.d*10+Math.sin(t*2+b.o*9)*4;x.fillStyle='rgba(233,239,245,.28)';x.beginPath();x.arc(bx,y,b.r,0,7);x.fill()});
+      x.save();x.translate(cx,wl+bob);x.rotate(tilt);
+      // keel
+      x.fillStyle='#E9EFF5';x.beginPath();x.moveTo(-15,18);x.lineTo(15,18);x.lineTo(6,kb-wl-14);x.lineTo(-6,kb-wl-14);x.fill();
+      x.fillStyle='#9DB0C4';x.beginPath();x.moveTo(2,18);x.lineTo(15,18);x.lineTo(6,kb-wl-14);x.lineTo(2,kb-wl-14);x.fill();
+      x.fillStyle='#E9B44C';x.beginPath();x.ellipse(0,kb-wl-10,hw*.42,11,0,0,7);x.fill();
+      x.fillStyle='#F6D58E';x.beginPath();x.ellipse(-hw*.08,kb-wl-14,hw*.26,3.5,0,0,7);x.fill();
+      // mast + sails
+      const top=narrow?-170:-(wl-Math.max(110,H*.08));
+      x.strokeStyle=C.ink;x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(0,top);x.lineTo(0,-10);x.stroke();
+      const sg=x.createLinearGradient(0,top,hw,0);sg.addColorStop(0,'#1BC2B6');sg.addColorStop(1,'#0E8A81');x.fillStyle=sg;
+      const fl=Math.sin(t*1.4)*6;
+      x.beginPath();x.moveTo(5,top+6);x.lineTo(5,-26);x.lineTo(hw*1.05,-26);x.quadraticCurveTo(hw*.55+fl,top*.45,5,top+6);x.fill();
+      x.fillStyle='#D6E3EE';x.beginPath();x.moveTo(-5,top+26);x.lineTo(-5,-26);x.lineTo(-hw*.72,-26);x.quadraticCurveTo(-hw*.3+fl*.6,top*.5,-5,top+26);x.fill();
+      // hull
+      x.fillStyle='#fff';x.strokeStyle=C.ink;x.lineWidth=2;x.beginPath();x.moveTo(-hw*1.1,-16);x.lineTo(hw*1.25,-16);x.quadraticCurveTo(hw*1.05,22,hw*.6,24);x.lineTo(-hw*.75,24);x.quadraticCurveTo(-hw*1.05,18,-hw*1.1,-16);x.fill();x.stroke();
+      x.fillStyle='#13A89E';x.fillRect(-hw*1.08,-16,hw*2.32,5);
+      x.restore();
+    }
+    // front wave line
+    x.strokeStyle='#13A89E';x.lineWidth=2;x.beginPath();for(let px=0;px<=W;px+=6){const y=wl+wave(px,t,amp);px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
+    x.strokeStyle='rgba(233,239,245,.25)';x.lineWidth=1.2;x.beginPath();for(let px=0;px<=W;px+=6){const y=wl+14+wave(px+90,t*1.2,amp*.6);px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke();
+  }
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  const loop=ms=>{if(vis){tm=ms/1000;frame(tm)}requestAnimationFrame(loop)};
+  size();if(still)frame(0);else requestAnimationFrame(loop);
+}
+ocean(document.getElementById('sea'),{wl:.6,boat:true,sun:true});
+ocean(document.getElementById('sea2'),{wl:.45,boat:false,sun:false});
+
+/* keel test */
+const $=id=>document.getElementById(id);
+const S=[$('s1'),$('s2'),$('s3'),$('s4')];
+const clamp=v=>Math.max(0,Math.min(100,v));
+const upd=()=>{
+  const [a,b,c,d]=S.map(s=>+s.value);
+  S.forEach(s=>s.style.setProperty('--p',((s.value-s.min)/(s.max-s.min)*100)+'%'));
+  $('o1').textContent=a+'%';$('o2').textContent=b+'%';$('o3').textContent=c+(c>1?' channels':' channel');$('o4').textContent=d+(d===1?' week':' weeks');
+  const sc=Math.round((clamp(100-(a-20)*1.6)+clamp(100-(b-5)*3.2)+[15,45,70,85,95][c-1]+clamp(d/8*100))/4);
+  $('score').textContent=sc;
+  const v=sc>=70?['Steady','A strong base. Now it is about growing without losing it.']:sc>=45?['Sailing, with a lean','Some weight is missing below the waterline.']:['Tipping','One bad week could knock it over.'];
+  $('verdict').innerHTML=`${v[0]}<span>${v[1]}</span>`;
+  $('hullg').style.transform=`rotate(${((100-sc)*.26).toFixed(1)}deg)`;
+  $('keelg').style.transform=`scaleY(${(.45+sc/100*.75).toFixed(2)})`;
+};
+S.forEach(s=>s.addEventListener('input',upd));upd();
+
+/* reveal + ring */
+const ring=()=>{$('arc').setAttribute('stroke-dasharray',`${(414.7*.35).toFixed(1)} 414.7`)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='samplecard')ring();io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+if(still){document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));ring()}
+}
+</script>
+</body>
+</html>
